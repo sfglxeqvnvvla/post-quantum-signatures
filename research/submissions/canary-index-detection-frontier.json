@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Canary-index detection frontier for stateless hash-based signers: undetected sequences exactly h^q, detection iff c,q>0, recurrence det(q+1)=(h+c)det(q)+c h^q",
+  "claim": "Canary (honey) indices for a stateless hash-based signer, classified exactly in Lean 4.36.0 (imports [Statement.LeanSphincs], dependencies []), anchored to the pinned leanSPHINCS index space of LeanVM@b813e679. The signer index space is split into an honest list H of length h (the only indices the honest signer ever uses) and a planted canary list C of length c (indices the honest signer never touches, so any signature using one proves the seed leaked). An adversary holding the leaked seed produces a length-q index sequence over H++C (repetition allowed, as stateless indices repeat); it is undetected iff every index is honest. CanaryIndex.result proves for every H, C, q: (1) sequence characterizations: s in seqs H q iff length q and every entry in H; (2) exact census: total sequences (h+c)^q, undetected exactly h^q, detected exactly (h+c)^q - h^q, with (h+c)^q = h^q + detected; (3) detection dichotomy: detected = 0 iff c = 0 or q = 0 -- any positive canary block and any positive number of adversary signatures create detected sequences, and no canary block or no signatures means none; (4) undetected singleton iff h = 1 or q = 0; (5) exact marginal recurrence det(q+1) = (h+c)*det(q) + c*h^q: each extra adversary signature multiplies the detected count by the full index space and adds c fresh detections per previously undetected sequence, so detection pressure is priced exactly per signature with no slack; (6) a sequence is detected iff it has length q, all entries in H or C, and some entry outside H. Tradeoff invariant: honest capacity per signature is h and h + c is the whole index space, so every canary index costs exactly one honest index. Pinned leanSPHINCS clause (final conjuncts): length-q sequences over the actual leanSPHINCS index space finRange (2^Sphincs.indexBits), Sphincs.indexBits = 26, number exactly (2^Sphincs.indexBits)^q, and the split 63*2^20 honest + 2^20 canary = 2^Sphincs.indexBits (a 1/64 canary block) gives undetected (63*2^20)^q and detected (2^26)^q - (63*2^20)^q exactly. Signature 5-tuple unchanged at C7: (3704, 450, 182773, 3940352, 2^16), compressed (k-1)-tree FORS+C predicate; canary planting is an index-space policy of the signer, not a signature-format change.",
+  "novelty": "New structural family for this track: canary/honey index planting for leak detection in a stateless hash-based signer, with its exact undetected/detected sequence census, detection dichotomy, and marginal recurrence. Searched 2026-12-15: credited submission slugs (711; canary/honey/watermark-as-tracing/lossy/decoy zero -- the two watermark slugs are XMSS counter-watermark rollback, a persistence mechanism), bricks index (1136 bricks; canary/honey/lossy/decoy zero), PR titles base research (900 titles to 2026-12-14 plus GitHub search 2026-12-15: canary 0, honeypot 0, honey leaf 0, decoy leaf 0; trap leaf hits #1040/#240 are unrelated retry/quorum work). Nearest work is different in mechanism: the leanXMSS double-signing watchtower counts auditor memory to detect leaf reuse after the fact, with no planted indices and no undetected-sequence census; accountable-threshold identifiable abort attributes committee misbehavior, not seed leakage; the grinding-counter covert channel prices a malicious signer's leak capacity, the opposite direction (here the honest signer plants the trap and the adversary is the leaker); forward-secure dyadic cover limits break-in damage by key evolution, with no detection count; selective-disclosure FORS (same author, open PR #2138) prices privacy fiber of a partial opening, not leak detection over index sequences. Here the planted canary block itself is the object: exactly how many adversary signature sequences escape it, when detection is possible at all, and the exact per-signature recurrence. The root theorem also instantiates the frontier to the pinned leanSPHINCS index space (Sphincs.indexBits, Statement.LeanSphincs at LeanVM@b813e679), which defines the scheme but states no canary, honey-index, or leak-detection result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/main/AGENTS.md",
+      "relationship": "Track brief: FORS+C/WOTS+C territory, C7 parameters and 5-tuple (3704 B, 450 verifier hashes, 182773 EIP-7623 gas, 3940352 signing hashes at q_s=2^16, compressed (k-1)-tree predicate). No canary/honey-index or leak-detection frontier there."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned Policy v7 upstream (LeanVM@b813e679, module Statement.LeanSphincs): defines leanSPHINCS indexBits=26, Index = Fin (2^indexBits), forsTreeCount=24, forsTreeHeight=10, signatureLimit. The root theorem's final clauses anchor the canary census to exactly this index space (finRange (2^Sphincs.indexBits) sequences, 63*2^20 + 2^20 split). Upstream states no canary planting, undetected-sequence census, or detection dichotomy; that frontier is the new content."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2138",
+      "relationship": "Selective-disclosure FORS exact frontier (same author): privacy fiber 2^(a*redacted) versus presentation hashes for a partial FORS opening. Different object: holder privacy of one opening versus leak detection over adversary index sequences; fiber/hashes invariant hs + a*rn = k(a+1) versus detected census (h+c)^q - h^q and recurrence det(q+1) = (h+c)det(q) + c h^q."
+    }
+  ],
+  "research_direction": "Leak-detection and canary/honey-index frontiers for stateless hash-based signers: exact undetected-sequence census and detection recurrences",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/main/AGENTS.md",
+        "title": "post-quantum-signatures track brief (main AGENTS.md)",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Territory, C7 parameters and 5-tuple, compressed FORS+C predicate convention.",
+        "priority_evidence": "Read on main on 2026-12-14 before choosing targets; canary/honey-index absent from its frontier list."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM Statement.LeanSphincs (pinned Policy v7 upstream)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned leanSPHINCS index-space declarations anchoring the root theorem: indexBits, Index.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (LeanVM@b813e679); read locally at that commit 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Three-way search 2026-12-15: 711 credited submission slugs (canary/honey/lossy/decoy zero; watermark slugs are XMSS counter rollback), bricks index 1136 bricks (canary/honey/lossy/decoy zero), 900 PR titles base research to 2026-12-14 plus GitHub PR search 2026-12-15 (canary/honeypot/honey leaf/decoy leaf zero; trap leaf #1040/#240 unrelated). Nearest records (double-signing watchtower, accountable abort, covert channel, forward-secure cover, selective disclosure #2138) distinguished in novelty/prior_art. Search limits: PR bodies title/keyword-searched except nearest records; credited records slug-searched plus bricks claim search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/canary-index-detection-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/canary-index-detection-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by three-way competition search (credited slugs, bricks index, open and merged PR titles plus GitHub keyword search), designed the honest/canary index-split model and exact census/dichotomy/recurrence clauses, anchored the root theorem to the pinned leanSPHINCS index space (Sphincs.indexBits in Statement.LeanSphincs, LeanVM@b813e679) with a substantive pinned-scheme clause, proved CanaryIndex.result in Lean 4.36.0 and verified locally with lean --trust=0 exit 0 and axioms propext/Classical.choice/Quot.sound only."
+  },
+  "limitations": "Index-sequence level only: detection is modeled as an adversary signature sequence touching a planted canary index; the honest signer's mechanism for avoiding canary indices (digest retry/grinding cost) and the adversary's index distribution (uniform digest indices versus chosen indices) are not formalized -- the census counts sequences, it is not a detection-probability bound under a specific digest distribution. Repetition is allowed, matching stateless index reuse; distinct-index (stateful XMSS) falling-factorial census is not classified. The pinned leanSPHINCS clause counts sequences over the index space; it does not formalize Sphincs.verifyWithKeccak acceptance. No milestone statement is claimed."
+}
