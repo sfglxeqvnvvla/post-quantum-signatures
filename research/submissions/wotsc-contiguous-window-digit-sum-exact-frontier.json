@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact contiguous-window digit-sum frontier for pinned WOTS+C codewords: every k-chain block carries depth at least T - 3(64-k), spectrum gap-free, sharp",
+  "claim": "Exact contiguous-window digit-sum frontier for the pinned leanSPHINCS and leanXMSS WOTS+C codewords in Lean 4.36.0 (imports [Statement.LeanSphincs, Statement.LeanXmss], dependencies []), anchored to Sphincs.Encoding, Sphincs.chainCount = 64, Sphincs.targetSum = 128, LeanXmss.chainCount = 64, LeanXmss.targetSum = 133 and HashSig.digitSum of LeanVM@b813e679, with 0 hypotheses. For a codeword x (64 digits in 0..3, digit sum the target sum T) and any contiguous window of k chains at any position i with i + k <= 64, W x k i is the window digit sum, the joint opening depth of that chain block. Every window of every valid codeword satisfies T <= W x k i + 3 * (64 - k), W x k i <= 3 * k and W x k i <= T, for T = 128 and for T = 133: no contiguous block of k chains can carry opening depth below T - 3 * (64 - k), because the complementary 64 - k chains cap at depth 3 each. Both bounds are exact at every window length: for every k <= 64 and every s with s <= 3 * k, s <= T and T <= s + 3 * (64 - k) there is a valid codeword whose first window of length k has digit sum exactly s, so the attainable window sums at length k are exactly that interval, with no gaps, in both schemes. Equality at the ceiling is rigid: W x k i = 3 * k iff every digit in the window is 3. Frontier connection: a verifier or leakage analysis that batches a contiguous block of WOTS+C chains faces this exact depth floor and ceiling in every accepted codeword of both pinned schemes; opening depth cannot be concentrated outside any prescribed contiguous block below the stated floor, and every intermediate block depth is attained.",
+  "novelty": "Uncovered exact contiguous-window digit-sum frontier, chosen by three-gate search on 2026-12-22: 1250 credited submission slugs on research (window-sum, interval-sum, segment-sum, contiguous all zero; slug absent), bricks index 1175 bricks via pnp bricks --query (contiguous window digit sum codeword, window sum WOTS chains, block digit sum frontier, interval opening depth all zero matches; symbol WindowSum zero), and 3991 open+merged PR titles refreshed same day (490 open; no contiguous-window digit-sum frontier; nearest quarter-block maximum #3363, cycle-lemma rotation #3970, adjacent-pair threshold #4006, distinguished in prior_art). The all-lengths, all-positions exact window interval with gap-free spectrum and equality rigidity for both target sums is the new content.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned Policy v7 upstream (LeanVM@b813e679, Statement.LeanSphincs): defines Encoding, chainCount = 64, targetSum = 128 anchoring the leanSPHINCS clauses. Upstream states no contiguous-window digit-sum frontier; that is the new content."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned Policy v7 upstream (LeanVM@b813e679, Statement.LeanXmss): defines chainCount = 64, targetSum = 133 anchoring the leanXMSS clauses, over the same HashSig.digitSum. No window-sum frontier upstream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3363",
+      "relationship": "Closed quarter-block maximum frontier: maximum 16-chain aligned block digit sum for leanXMSS only. Here every window length k and every position, both schemes, with the exact attainable interval and equality rigidity, not a single aligned block maximum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3970",
+      "relationship": "Open cycle-lemma rotation frontier: strictly positive rotations of the digit sequence. Different object: rotations of prefix sums, not the digit sum of a prescribed contiguous window and its exact spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4006",
+      "relationship": "Open adjacent-pair threshold frontier (same author, in judging): counts neighbouring pairs at combined depth at least 4. Different statistic and family: a pair count, not the exact depth interval of every contiguous chain block."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3893",
+      "relationship": "Open descent spectrum frontier: adjacent descents count. Different statistic: order comparisons between neighbours, not window digit sums."
+    }
+  ],
+  "research_direction": "WOTS+C codeword geometry: exact contiguous chain-block opening-depth floor, ceiling and gap-free spectrum for both pinned schemes, with equality rigidity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM Statement.LeanSphincs (pinned Policy v7 upstream)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned leanSPHINCS declarations anchoring the root theorem: Encoding, chainCount, targetSum.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (LeanVM@b813e679); read locally 2026-12-22."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanVM Statement.LeanXmss (pinned Policy v7 upstream)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned leanXMSS declarations anchoring the root theorem: chainCount, targetSum.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (LeanVM@b813e679); read locally 2026-12-22."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-22: (1) credited ledger 1250 submission slugs on research via recursive tree (window-sum/interval-sum/segment-sum/contiguous zero; slug absent); (2) bricks index 1175 bricks via pnp bricks --query/--symbol (four queries and WindowSum all zero matches); (3) 3991 open+merged PR titles refreshed same day (490 open; nearest quarter-block #3363, cycle-lemma #3970, adjacent-pair #4006, descent #3893 distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-contiguous-window-digit-sum-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-contiguous-window-digit-sum-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by three-gate competition search (credited slugs, bricks index, open and merged PR titles), designed the exact window frontier statement, and proved it in Lean 4.36.0 with local verification (lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound, canonical rendering measured 5133 bytes, per-leaf triviality self-check 0 of 5 leaves closable by decide/simp/aesop/norm_num)."
+  },
+  "limitations": "Codeword level only: digit sums of contiguous chain windows of valid target-sum encodings of the two pinned schemes. No claim about hash-function behaviour, grinding acceptance probability, or other parameter sets."
+}
