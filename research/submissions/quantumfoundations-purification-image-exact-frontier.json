@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations purification image exact: PSD iff partial trace of a rank-one purification, fibre norm and zero rigidity (formal)",
+  "claim": "Exact purification image frontier for pinned QuantumFoundations MatrixMap.Stinespring (QuantumFoundations@5ecbeec2, Matrix.PosSemidef.exists_purification, Quantum.MatrixMap.traceRight) in Lean 4.36.0. For every finite index type A and every complex matrix rho on A, with no further hypotheses: (1) rho is positive semidefinite if and only if there is a vector psi on A x A with rho equal to the partial trace over the right factor of the rank-one operator vecMulVec psi (star psi) and star psi dot psi equal to the trace of rho, so the PSD cone is exactly the purification image and the purifying norm is forced to be the trace; (2) fibre rigidity: any two purifications psi and phi with the same reduced operator have the same norm star psi dot psi = star phi dot phi, and psi = 0 if and only if phi = 0, so the zero fibre is a singleton and no purification of a nonzero state vanishes. Normative basis: the pinned module docstring (Watrous Theory of Quantum Information section 2.1 purifications, section 2.2 Stinespring) presents purification as the Stinespring form of a state; upstream proves only the forward existence direction, while clauses (1)-(2) give the exact image classification, necessity and fibre invariants.",
+  "novelty": "Uncovered MatrixMap.Stinespring direction, by fresh three-gate search 2026-12-27: 1644 research submission slugs (purification/stinespring/purify zero), 5213 PR titles+bodies open+merged+closed (stinespring, exists_purification, MatrixMap.Stinespring, purification_exact all zero; purification mentions only in merged gentle-measurement #4724 and Fuchs-van de Graaf #4260 bodies, different families), and code search (purification, stinespring, exists_purification, MatrixMap.Stinespring, purification_exact all zero). Upstream proves only existence of a purification for a PSD matrix; the converse image classification and fibre norm/zero rigidity are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Stinespring.lean",
+      "relationship": "Pinned upstream Matrix.PosSemidef.exists_purification (forward existence) and Quantum.MatrixMap.traceRight. No converse image classification, no fibre norm or zero rigidity."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4724 (merged)",
+      "relationship": "Normalized gentle-measurement law mentioning purification in passing. Different family: measurement disturbance, not purification image classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4260 (merged)",
+      "relationship": "Fuchs-van de Graaf pure-target trace distance mentioning purification in passing. Different family: trace-distance/fidelity bound, not purification image classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #5217 (open)",
+      "relationship": "Parrott completion row/column norm iff. Different family: operator completion, not Stinespring purification."
+    }
+  ],
+  "research_direction": "QuantumFoundations Stinespring purification: exact PSD image classification and fibre rigidity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/Stinespring.lean",
+        "title": "QuantumFoundations MatrixMap Stinespring (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Matrix.PosSemidef.exists_purification and Quantum.MatrixMap.traceRight, whose exact image and fibre invariants are classified here.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; file compared byte-identical to the pinned commit on 2026-12-27."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-27: 1644 research submission slugs via recursive research tree, 5213 PR titles+bodies open+merged+closed and code search zero for stinespring/exists_purification/MatrixMap.Stinespring; purification mentions only in merged #4724/#4260."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-purification-image-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-purification-image-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact purification image classification and fibre norm/zero rigidity in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Finite index type as in the pinned module; exact purification image classification only, no concrete signature scheme bound. No milestone claimed."
+}
