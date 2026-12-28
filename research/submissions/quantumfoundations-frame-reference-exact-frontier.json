@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations frame exact: lossless and determination dichotomies, bind coherence (formal)",
+  "claim": "Exact frontier for the pinned QuantumFoundations reference-system extension (QuantumFoundations@5ecbeec2, Quantum.SubInstrument.frame in SubInstrument.lean) in Lean 4.36.0, on a fixed finite register A with a finite reference R. frame p R runs the subinstrument p on the system factor of A x R and the identity on the reference, branchwise the amplified branch map. (1) Lossless dichotomy and total invariant: (frame p R).total = amplify (p.total) R, and frame p R is lossless if and only if p is lossless or R is empty, so a nonempty reference held by a QROM adversary neither creates nor hides Born-weight loss, while an empty reference collapses the framed program to a vacuous lossless one. (2) Sequencing coherence and determination dichotomy: framing a sequenced program distributes over the sequence, frame (p.bind k) R = (frame p R).bind (fun a => frame (k a) R), and frame q R = frame p R if and only if q = p or R is empty, so with a nonempty reference the framed instrument determines the original program exactly, and the empty reference is the unique collapse. Normative basis: pinned SubInstrument.lean defines frame as extending a subinstrument by the identity on a right reference system and proves only preservation of losslessness and the sequencing, return, relabelling and total formulas; the lossless and determination dichotomies above, with the empty-reference endpoint, are the exact frontier for reference-held signing programs.",
+  "novelty": "Uncovered reference-extension direction, by fresh three-gate search 2026-12-29 (see gates record): research submission slugs and open+merged+closed PR titles+bodies contain no SubInstrument.frame item, and code/PR search for SubInstrument.frame and frame_exact is zero. In-judging QComp mapSum, QComp tensor, traceCLM, DensityMatrix purity, uniform-coin, Intertwines-simulation, ofMap and sandwich results are branching, tensor, trace-functional, purity, randomness, simulation-relation, channel-embedding and pre/post-processing families; sandwich wraps a program in channels on the same register, not extension by an identity reference factor or its empty-reference collapse. Credited relabelOut, recheck, cpmap-dual, basisMatrix, purification, Choi, effect, Kraus, leftover-hash and qcomp-prtrue results are relabelling, measurement, duality, basis, purification, channel, effect, Kraus, extraction and acceptance families; merit-rejected selected-conditioning, measureProj, DSubInstrument-lossless and determined-cost results are selector, projective-measurement, lossless-branch and cost classifications. None states the frame lossless/determination dichotomies. Upstream proves only that framing preserves losslessness; the converse, the empty-reference endpoint and determination are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/SubInstrument.lean",
+      "relationship": "Pinned upstream Quantum.SubInstrument.frame, a subinstrument extended by the identity on a right reference system, with only preservation of losslessness and sequencing/total formulas proved. No lossless converse, empty-reference endpoint or determination dichotomy."
+    },
+    {
+      "reference": "post-quantum-signatures in-judging QComp-mapSum/QComp-tensor/traceCLM/DensityMatrix-purity/uniform-coin/intertwines-simulation/ofMap/sandwich, credited relabelOut/recheck/cpmap-dual/basisMatrix/purification/choi/effect/kraus/leftover/qcomp-prtrue, merit-rejected selected-conditioning/measureproj/dsubinstrument-lossless/determined-cost",
+      "relationship": "Branching, tensor, trace, purity, randomness, simulation-relation, channel-embedding, pre/post-processing, relabelling, measurement, duality, purification, effect, extraction, acceptance, selector, lossless and cost families. None states the frame reference-extension exact frontier proved here."
+    }
+  ],
+  "research_direction": "QuantumFoundations SubInstrument: exact lossless and determination dichotomies and sequencing coherence of the frame reference-system extension",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/SubInstrument.lean",
+        "title": "QuantumFoundations SubInstrument (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.SubInstrument.frame, whose exact frontier is proved here; DSubInstrument.lean and MatrixMap.lean supply Lossless/total/bind and IsCP/IsTNI/IsTP.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; SubInstrument.lean, DSubInstrument.lean and MatrixMap.lean compared byte-identical to the pinned commit on 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-29: research slugs, open+merged+closed PR titles+bodies and code search zero for SubInstrument.frame."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-frame-reference-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-frame-reference-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact sandwich pre/post-processing frontier for pinned Quantum.SubInstrument.frame in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Fixed finite register and finite reference as in the pinned module; exact reference-extension classification only, no concrete signature scheme bound. No milestone claimed."
+}
