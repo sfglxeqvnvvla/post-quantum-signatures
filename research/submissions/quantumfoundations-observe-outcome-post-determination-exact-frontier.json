@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations Observe exact: lossless/fail endpoints, outcome and post determination (formal)",
+  "claim": "Exact frontier for the pinned QuantumFoundations Observe acceptance gate (QuantumFoundations@5ecbeec2, Quantum.DSubInstrument.outcomeMeasure and Quantum.DSubInstrument.post in Observe.lean) in Lean 4.36.0, for a dependent subinstrument p on a finite register with outcome-dependent output systems and measurable singleton outcomes. (1) Lossless and fail endpoints from the outcome law alone: p is lossless if and only if for every substate the total outcome mass equals the input trace weight, so no Born weight can be hidden from the observed distribution; and the outcome measure vanishes on every substate if and only if p is the failing instrument, so a nonzero branch cannot be outcome-invisible. (2) Two-level determination: p and q have the same outcome measure on every substate if and only if every branch trace functional agrees on every matrix, so the observed law determines exactly the branch weights and nothing beyond them; while p and q leave the same post-branch substate on every substate and outcome if and only if p = q, so the post-state law determines the instrument itself. Normative basis: pinned Observe.lean defines outcomeMeasure as the Born weights of the branches and post as the unnormalized post-branch substate, and proves only total-mass formulas, the lossless implication, singleton weights and the bind chain rule; the lossless and fail converses and both determination classifications are new.",
+  "novelty": "Uncovered Observe determination direction, by fresh three-gate search 2026-12-29 (see gates record): research submission slugs and open+merged+closed PR titles+bodies contain no outcome/post determination item, and code search for outcomeMeasure and observe_exact is zero; the sole outcomeMeasure PR is the open subsystem-lift outcome law, which is about framing and reduced states, not lossless/fail endpoints or determination. In-judging QComp-tensor, traceCLM, DensityMatrix purity, uniform-coin, Intertwines-simulation, ofMap and sandwich results are tensor, trace-functional, purity, randomness, simulation-relation, channel-embedding and pre/post-processing families; sandwich wraps a program in channels, it does not classify what the observed outcome law determines. Credited relabelOut, recheck, cpmap-dual, basisMatrix, purification, Choi, effect, Kraus, leftover-hash and qcomp-prtrue results are relabelling, measurement, duality, basis, purification, channel, effect, Kraus, extraction and acceptance families; merit-rejected product-substate, contraction, QComp-mapSum, selected-conditioning, measureProj, DSubInstrument-lossless and determined-cost results are product, contraction, branching, selector, projective, lossless-branch and cost classifications. None states the Observe lossless/fail converses or the outcome-versus-post determination dichotomy. Upstream proves only that losslessness preserves total mass; the converse, the fail endpoint and determination are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Observe.lean",
+      "relationship": "Pinned upstream Quantum.DSubInstrument.outcomeMeasure and Quantum.DSubInstrument.post, the Born outcome law and unnormalized post-branch substate, with only total-mass, singleton and chain-rule formulas proved. No lossless or fail converse and no determination classification."
+    },
+    {
+      "reference": "post-quantum-signatures open subsystem-lift outcome law #5314; in-judging QComp-tensor/traceCLM/DensityMatrix-purity/uniform-coin/intertwines-simulation/ofMap/sandwich, credited relabelOut/recheck/cpmap-dual/basisMatrix/purification/choi/effect/kraus/leftover/qcomp-prtrue, merit-rejected product-substate/contraction/QComp-mapSum/selected-conditioning/measureproj/dsubinstrument-lossless/determined-cost",
+      "relationship": "Subsystem-lift framing, tensor, trace, purity, randomness, simulation-relation, channel-embedding, pre/post-processing, relabelling, measurement, duality, purification, effect, extraction, acceptance, product, contraction, selector, projective, lossless and cost families. None states the Observe endpoint and determination exact frontier proved here."
+    }
+  ],
+  "research_direction": "QuantumFoundations Observe: exact lossless and fail endpoints and outcome-versus-post determination of dependent subinstruments",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Observe.lean",
+        "title": "QuantumFoundations Observe (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.DSubInstrument.outcomeMeasure and Quantum.DSubInstrument.post, whose exact frontier is proved here; Pure/State.lean, Instrument.lean, DSubInstrument/Observe.lean, DSubInstrument.lean and MatrixMap/Family.lean supply pure substates, Hermitian trace, outcome congruence, Lossless/fail and familyTrace.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; Observe.lean, Pure/State.lean, Instrument.lean, DSubInstrument/Observe.lean, DSubInstrument.lean and MatrixMap/Family.lean compared byte-identical to the pinned commit on 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-29: research slugs, open+merged+closed PR titles+bodies and code search zero for outcome/post determination; sole outcomeMeasure PR is subsystem-lift #5314."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-observe-outcome-post-determination-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-observe-outcome-post-determination-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact Observe outcome/post determination frontier for pinned Quantum.DSubInstrument.outcomeMeasure and Quantum.DSubInstrument.post in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Finite register, outcome-dependent output systems and measurable singleton outcomes as in the pinned module; exact Observe classification only, no concrete signature scheme bound. No milestone claimed."
+}
