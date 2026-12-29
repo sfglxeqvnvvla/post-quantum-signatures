@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio classical-read exact: lossless total, repeat determination, coherence (formal)",
+  "claim": "Exact frontier for projective classical reads on a pinned VCVio emulated oracle (VCVio@de1c84d6, Quantum.ProjectiveClassicalAnswers and Quantum.EmulatedOracle.read in VCVio/Quantum/Oracle/ClassicalRead.lean) in Lean 4.36.0. A classical address x selects a complete commuting family of answer projectors A x a on the private register; the read instrument branch for answer a is conjugation by A x a. (1) Lossless total and repeat determination: the answer branch traces sum exactly to the trace of the input operator, so a classical read loses no Born mass; and reading the same address twice is fully determined by the first answer, since the second branch b after branch a equals branch a when b = a and is exactly zero when b differs from a, so a repeated classical read can never flip its answer. (2) Coherence: reads at two different classical addresses commute branchwise as linear maps, so interleaving classical reads in either order changes no branch operator. Normative basis: pinned ClassicalRead.lean defines the read instrument and runtime read and proves losslessness of each step, but states no repeat-read determination, no cross-address branch commutation; those exact endpoints are the frontier for classical reads sharing the private register of a signing oracle.",
+  "novelty": "Uncovered classical-read direction, by fresh three-gate search 2026-12-29 (see gates record): research submission slugs and open+merged+closed PR titles+bodies contain no ProjectiveClassicalAnswers or classical-read item, and code/PR search for ProjectiveClassicalAnswers and classical_read_exact is zero. In-judging and credited QuantumFoundations/VCVio items are SubInstrument/SubState/QComp sandwich, ofMap, intertwines, uniform-coin, purity, trace, relabel, recheck, duality, basis, purification, Choi, effect, Kraus, leftover-hash and acceptance families; none is a projective classical read port on an emulated oracle private register. Merit-rejected selected-conditioning, measureProj, DSubInstrument-lossless, determined-cost, contraction, product-substate and the recent SubState/QComp partner forms are selector, projective-measurement, lossless-branch, cost, contraction and product classifications, not repeat-read determination for a complete commuting answer family. Closed unitary-channel, Kronecker-PSD-sign, queryState-hybrid, trace-distance and amplified-conjugation items occupy neighbouring channel, tensor, hybrid, distance and conjugation axes. The finish-comparison, observe-outcome-post and comap-restriction reserves are finishing-map and DSubInstrument families. None states the lossless total, repeat determination and cross-address coherence proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/ClassicalRead.lean",
+      "relationship": "Pinned upstream Quantum.ProjectiveClassicalAnswers, its instrument and Quantum.EmulatedOracle.read. It proves per-step losslessness only; no repeat-read determination or cross-address commutation."
+    },
+    {
+      "reference": "post-quantum-signatures credited/in-judging relabelOut/recheck/cpmap-dual/basisMatrix/purification/choi/effect/kraus/leftover/qcomp-prtrue/sandwich/ofMap/intertwines/uniform-coin/purity/traceCLM, merit-rejected selected-conditioning/measureproj/dsubinstrument-lossless/determined-cost/contraction/product-substate, closed unitaryChannel/kronecker-psd-sign/queryState-hybrid/trace-distance/amplified-conjugation",
+      "relationship": "Relabelling, measurement, duality, purification, effect, extraction, acceptance, pre/post-processing, channel-embedding, simulation, randomness, purity, selector, lossless, cost, contraction, product, channel, tensor, hybrid, distance and conjugation families. None states the classical-read exact frontier proved here."
+    }
+  ],
+  "research_direction": "VCVio ClassicalRead: lossless total, repeat determination, cross-address coherence for projective classical reads",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/ClassicalRead.lean",
+        "title": "VCVio Quantum Oracle ClassicalRead (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.ProjectiveClassicalAnswers.instrument and Quantum.EmulatedOracle.read, whose exact frontier is proved here.",
+        "priority_evidence": "Policy v7 pin VCVio@de1c84d6; ClassicalRead.lean and its import chain compared byte-identical to the pinned commit on 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-29: research slugs, open+merged+closed PR titles+bodies and code search zero for ProjectiveClassicalAnswers/classical-read."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-classical-read-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-classical-read-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact classical-read frontier for pinned Quantum.ProjectiveClassicalAnswers in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Complete commuting projective answer family as in the pinned module; exact classical-read classification only, no concrete signature scheme bound. No milestone claimed."
+}
