@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned QuantumFoundations comap exact: lossless iff dropped branches vanish, composition, determination (formal)",
+  "claim": "Exact frontier for the pinned QuantumFoundations outcome restriction (QuantumFoundations@5ecbeec2, Quantum.DSubInstrument.comap in DSubInstrument.lean) in Lean 4.36.0, on a fixed finite register A. comap f hf p keeps exactly the branches of the subinstrument p at outcomes in the range of the injective outcome map f and drops every other branch. (1) Lossless dichotomy and total invariant: comap f hf p is lossless if and only if p is lossless and every dropped branch p.branch i, for i outside the range of f, is zero, and the total trace of the restriction is the sum over retained outcomes of the branch traces, so restricting a signing program to a retained outcome set neither creates Born weight nor hides loss in dropped outcomes: any lossless restriction forces the dropped branches to vanish identically. (2) Composition coherence and determination: restricting twice is restricting along the composite outcome map, comap g hg (comap f hf p) = comap (f after g) p, and when f is surjective the restriction determines the original program exactly, comap f hf q = comap f hf p if and only if q = p. Normative basis: pinned DSubInstrument.lean defines comap as the restriction of a dependent subinstrument along an injective map of outcomes, dropping branches outside the range, and proves only that restricting a lossless instrument along a bijection stays lossless; the lossless converse with vanishing dropped branches, the total trace formula, composition and surjective determination are the exact frontier for outcome-restricted signing programs.",
+  "novelty": "Uncovered outcome-restriction direction, by fresh three-gate search 2026-12-29 (see gates record): research submission slugs and open+merged+closed PR titles+bodies contain no DSubInstrument.comap item, and code/PR search for comap restriction terms is zero apart from an unrelated VCVio DEM item. In-judging QComp tensor, traceCLM, DensityMatrix purity, uniform-coin, Intertwines-simulation, ofMap and sandwich results are tensor, trace-functional, purity, randomness, simulation-relation, channel-embedding and pre/post-processing families. Credited relabelOut, recheck, cpmap-dual, basisMatrix, purification, Choi, effect, Kraus, leftover-hash and qcomp-prtrue results are output-register relabelling, measurement, duality, basis, purification, channel, effect, Kraus, extraction and acceptance families; relabelOut transports output registers outcome by outcome and drops no branch, while comap drops outcomes outside an injective range. Merit-rejected selected-conditioning, measureProj, DSubInstrument-lossless and determined-cost results are selector, projective-measurement, lossless-preservation and cost classifications; the DSubInstrument-lossless item proved preservation under sequencing and coarse-graining, not the converse that a lossless restriction forces dropped branches to vanish. Upstream proves only preservation along a bijection; the dichotomy, composition and determination above are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/DSubInstrument.lean",
+      "relationship": "Pinned upstream Quantum.DSubInstrument.comap, restriction along an injective outcome map dropping branches outside the range, with only preservation of losslessness along a bijection proved. No lossless converse, vanishing dropped branches, composition or surjective determination."
+    },
+    {
+      "reference": "post-quantum-signatures in-judging QComp-tensor/traceCLM/DensityMatrix-purity/uniform-coin/intertwines-simulation/ofMap/sandwich, credited relabelOut/recheck/cpmap-dual/basisMatrix/purification/choi/effect/kraus/leftover/qcomp-prtrue, merit-rejected selected-conditioning/measureproj/dsubinstrument-lossless/determined-cost",
+      "relationship": "Tensor, trace, purity, randomness, simulation-relation, channel-embedding, pre/post-processing, output relabelling, measurement, duality, purification, effect, extraction, acceptance, selector, lossless-preservation and cost families. None states the comap outcome-restriction exact frontier proved here."
+    }
+  ],
+  "research_direction": "QuantumFoundations DSubInstrument: exact lossless dichotomy, total trace, composition and surjective determination of the comap outcome restriction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/DSubInstrument.lean",
+        "title": "QuantumFoundations DSubInstrument (pinned)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.DSubInstrument.comap, whose exact frontier is proved here; SubInstrument.lean and MatrixMap/Family.lean supply total and familyTrace.",
+        "priority_evidence": "Policy v7 pin QuantumFoundations@5ecbeec2; DSubInstrument.lean, SubInstrument.lean and MatrixMap/Family.lean compared byte-identical to the pinned commit on 2026-12-29."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-29: research slugs, open+merged+closed PR titles+bodies and code search zero for DSubInstrument.comap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-comap-restriction-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/quantumfoundations-comap-restriction-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact comap outcome-restriction frontier for pinned Quantum.DSubInstrument.comap in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Fixed finite register and constant output register as in the pinned module; exact outcome-restriction classification only, no concrete signature scheme bound. No milestone claimed."
+}
