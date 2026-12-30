@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio emulated-oracle tensor interface exact: run/mass/budget equivalence, empty-port dichotomy iff (formal)",
+  "claim": "Exact frontier for the tensor-product interface of emulated oracles in pinned VCVio (VCVio@de1c84d6, Quantum.EmulatedOracle.tensor, Quantum.QuantumComp.tensorToCoherent and Quantum.QuantumComp.coherentToTensor in VCVio/Quantum/Oracle/EmulatedTensor.lean) in Lean 4.36.0, the ePrint 2025/2166 section 4.1 interface I tensor X_1 tensor ... tensor X_k with total masses of Definitions 4.1 and 4.3. (1) With no hypothesis, every tensor-interface program translates to a coherent-interface program with identical run, identical total mass on every port, masses summing exactly to the tensor query mass on a positive semidefinite input, and no larger query budget; and the hypothesis frontier is exact: the tensor register is empty while the coherent register is nonempty if and only if some port register is empty and some port register is nonempty, so the nonempty-port hypothesis of the reverse translation cannot be weakened. (2) When every port register is nonempty, every coherent-interface program translates back with identical run, identical mass on every port, masses summing exactly to the coherent query mass, no larger query budget, and the round trip coherent to tensor to coherent has exactly the original run. Hence the two interfaces of the paper are exactly equivalent for runs, per-port masses, total query mass and budgets, with the empty-port dichotomy as the only obstruction. Normative basis: ePrint 2025/2166 section 4.1 (p. 28) and Definitions 4.1/4.3 (pp. 28-29), formalised in the pinned module, which states the one-direction translations separately and only remarks in prose that the nonempty hypothesis is needed.",
+  "novelty": "Uncovered emulated-oracle tensor-interface direction, by fresh three-gate search 2026-12-30 (see gates record): research submission slugs (1854) and open+merged+closed PR titles and bodies (5823) contain no EmulatedTensor, tensorToCoherent, coherentToTensor, tensorMass, tensSpec or tensIn item, and code/PR search for emulated_tensor_coherent_interface_exact and EmulatedOracle.tensorMass is zero. Credited and in-judging QROM families are compressed-oracle commutator/truncation, checked-read, query-bound, classical-answer transcript (open #5830) and QuantumFoundations instrument forms; none states the tensor-versus-coherent interface equivalence. The classical-read reserve family classifies projective classical answers on the private register, a different entry. Merit-rejected determined-cost, contraction and product-substate forms are cost and product classifications. The exact empty-port dichotomy, the summed-mass conservation across both translations and the round-trip run identity are not stated upstream or in any prior card.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/EmulatedTensor.lean",
+      "relationship": "Pinned upstream tensor/coherent translations, run and per-port mass preservation in each direction separately. It does not state the summed-mass conservation across translations, the round-trip run identity, or the exact empty-port dichotomy; the nonempty hypothesis is only remarked in prose."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Emulated.lean",
+      "relationship": "Pinned upstream coherent oracle, totalMass and sum_totalMass (Remark 4.2). Coherent interface only; no tensor interface, no interface equivalence."
+    },
+    {
+      "reference": "post-quantum-signatures open classical-answer transcript #5830, credited compressed-oracle commutator/truncation and query-bound families, merit-rejected determined-cost",
+      "relationship": "Classical-answer projector algebra, compressed-oracle bounds and cost classifications. None states tensor-versus-coherent interface equivalence or the empty-port frontier proved here."
+    }
+  ],
+  "research_direction": "VCVio emulated oracle tensor-product interface: exact equivalence with the coherent interface and the empty-port hypothesis frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/EmulatedTensor.lean",
+        "title": "VCVio EmulatedTensor (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned anchor module supplying Quantum.EmulatedOracle.tensor, tensorToCoherent and coherentToTensor, whose exact interface frontier is proved here.",
+        "priority_evidence": "Policy v7 pin VCVio@de1c84d6; EmulatedTensor.lean and its import chain compared byte-identical to the pinned commit on 2026-12-30."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-30: research slugs, open+merged+closed PR titles/bodies and code search zero for EmulatedTensor/tensorToCoherent/tensorMass."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-emulated-tensor-coherent-interface-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-emulated-tensor-coherent-interface-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact tensor/coherent emulated-oracle interface frontier for pinned Quantum.EmulatedOracle.tensor in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Programs over Quantum.LocalSig.instruments as in the pinned module; exact interface equivalence only, no concrete signature scheme bound. No milestone claimed."
+}
