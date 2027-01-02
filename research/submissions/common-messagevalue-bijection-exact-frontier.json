@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned HashSig Message.value/ofValue exact bijection frontier: finite-set image cardinality and unique preimages (formal)",
+  "claim": "Exact message-value bijection (LeanVM@b813e679, HashSig.Message.value and HashSig.Message.ofValue in formal/common/Common/MessageValue.lean, a message as the little-endian number of its 32 bytes which the guest cells hold) in Lean 4.36.0, for every finite set, with no extra hypotheses. (1) Every finite set of messages has exactly as many values under Message.value, and each value in the image comes from a unique message in the set. (2) Every finite set of 256-bit values has exactly as many messages under Message.ofValue, and each message in the image comes from a unique value in the set. Hence value and ofValue are exact two-sided inverses with no aliasing between distinct messages or values. Normative basis: the pinned module header, which declares a message is the little-endian number of its bytes and ofValue the message whose bytes are the value; upstream Codec proves the byte-list round trips, but states no message-level bijection, finite-set cardinality or unique preimage classification.",
+  "novelty": "Uncovered message-value direction, by fresh three-gate search 2027-01-02: research submission slugs contain no messagevalue item, and open, merged and closed PR titles and bodies contain no Message.value, Message.ofValue or MessageValueExact item. The closest priors are the Codec byte-list round-trip lemmas upstream and codec exact items on other encodings; none classifies the message-level value bijection, finite-set image cardinality or unique preimages. The new content is the exact no-aliasing frontier between messages and their cell values.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/MessageValue.lean",
+      "relationship": "Pinned upstream module: Message.value and Message.ofValue. It defines the message-value encoding; the bijection, finite-set cardinality and unique preimages are proved here."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Codec.lean",
+      "relationship": "Pinned upstream byte-list little-endian round-trip lemmas used in the proof. It does not state the message-level bijection classification."
+    }
+  ],
+  "research_direction": "Exact bijection frontier of pinned HashSig Message.value/ofValue",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/MessageValue.lean",
+        "title": "LeanVM Common.MessageValue (pinned)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Pinned anchor module supplying HashSig.Message.value and Message.ofValue, whose exact bijection frontier is proved here.",
+        "priority_evidence": "Policy v7 pin LeanVM@b813e679; MessageValue.lean and Codec.lean compared byte-identical to the pinned commit on 2027-01-02."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2027-01-02: research slugs, open+merged+closed PR titles/bodies and code search zero for Message.value/ofValue bijection."
+  },
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected by fresh three-gate search; proved the exact Message.value/ofValue bijection frontier in Lean 4.36.0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/common-messagevalue-bijection-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/common-messagevalue-bijection-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "limitations": "Exact message-value bijection for the pinned 32-byte message encoding; no concrete scheme bound and no milestone claimed."
+}
